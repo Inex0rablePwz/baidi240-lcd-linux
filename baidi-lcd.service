@@ -1,0 +1,14 @@
+[Unit]
+Description=Baidi 240 AIO pump LCD telemetry (HID 1a2c:4d4e)
+Documentation=file:/opt/baidi-lcd/baidi_lcd.py
+After=multi-user.target
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/python3 -u /opt/baidi-lcd/baidi_lcd.py
+WorkingDirectory=/opt/baidi-lcd
+Restart=always
+RestartSec=2
+
+[Install]
+WantedBy=multi-user.target
