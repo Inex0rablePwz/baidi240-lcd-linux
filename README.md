@@ -1,9 +1,23 @@
+<div align="center">
+
+![Baidi 240 LCD on Linux](docs/banner.svg)
+
 # Baidi 240 LCD on Linux
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
-![Platform: Linux](https://img.shields.io/badge/platform-Linux-blue)
+**A self-contained systemd daemon that drives the digital display of a Baidi 240 AIO liquid cooler on Linux — no vendor software required.**
 
-**Primary documentation (English).** [Русская версия](README_RU.md).
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow?style=flat-square)](LICENSE)
+![Platform: Linux](https://img.shields.io/badge/platform-Linux-1f6feb?style=flat-square&logo=linux&logoColor=white)
+![Python: 3.8+](https://img.shields.io/badge/python-3.8%2B-3776AB?style=flat-square&logo=python&logoColor=white)
+![systemd: native](https://img.shields.io/badge/systemd-native-000000?style=flat-square)
+![USB: HID](https://img.shields.io/badge/USB-HID-2496ED?style=flat-square)
+![PRs: welcome](https://img.shields.io/badge/PRs-welcome-brightgreen?style=flat-square)
+
+[English](README.md) · [Русская версия](README_RU.md)
+
+</div>
+
+---
 
 A systemd daemon that controls the digital temperature display of a Baidi 240
 AIO liquid cooler connected to an internal USB header, showing live CPU
@@ -14,6 +28,23 @@ Keyboard". No vendor-supplied application is required: the daemon communicates
 with the device directly over standard USB HID. The frame format was derived
 from captured USB HID traffic and verified on the physical device.
 
+## Contents
+
+- [Why this exists](#why-this-exists)
+- [Features](#features)
+- [How it works](#how-it-works)
+- [Tested on](#tested-on)
+- [Quick start](#quick-start)
+- [Manual installation](#manual-installation)
+- [Usage](#usage)
+- [Protocol](#protocol)
+- [Operational notes](#operational-notes)
+- [Troubleshooting](#troubleshooting)
+- [Additional documentation](#additional-documentation)
+- [Repository layout](#repository-layout)
+- [Contributing](#contributing)
+- [License](#license)
+
 ## Why this exists
 
 The cooler's display is supported only by a Windows application, and there is
@@ -21,21 +52,34 @@ no maintained Linux tool that can drive it from an internal USB header. This
 project provides a self-contained Linux daemon that shows live CPU temperature
 on the display without vendor software.
 
----
-
 ## Features
 
-- Locates the correct HID interface using VID/PID and the report descriptor
-  rather than a fixed `/dev/hidrawN` path; node numbers can change after a
-  reboot or re-plug.
-- Reads CPU temperature from `k10temp/Tctl` via sysfs; `lm-sensors` is not
-  required.
-- Sends the display frame as a 65-byte HID Feature report once per second.
-- Performs a `07 FD` device query with a firmware-version readback on connect.
-- Automatically recovers from a wedged HID device: after repeated failures it
-  closes the file descriptor, rebinds the driver and resets the USB device.
-- Runs as root through systemd; no custom udev rules are required.
-- Provides `--test` and `--dry-run` modes for diagnostics.
+- **Stable device discovery** — locates the correct HID interface using VID/PID
+  and the report descriptor rather than a fixed `/dev/hidrawN` path; node
+  numbers can change after a reboot or re-plug.
+- **No extra dependencies** — reads CPU temperature from `k10temp/Tctl` via
+  sysfs; `lm-sensors` is not required.
+- **1 Hz telemetry** — sends the display frame as a 65-byte HID Feature report
+  once per second.
+- **Handshake & health check** — performs a `07 FD` device query with a
+  firmware-version readback on connect.
+- **Self-healing** — automatically recovers from a wedged HID device: after
+  repeated failures it closes the file descriptor, rebinds the driver and
+  resets the USB device.
+- **Zero configuration** — runs as root through systemd; no custom udev rules
+  are required.
+- **Diagnostics built in** — `--test` and `--dry-run` modes.
+
+## How it works
+
+![Architecture](docs/architecture.svg)
+
+1. The daemon reads the CPU package temperature from `k10temp` (`Tctl`) through
+   sysfs.
+2. It formats the value into a 65-byte HID Feature report (report ID `7`).
+3. The report is sent to the cooler's display over the internal USB header at
+   1 Hz.
+4. The LCD shows the integer temperature.
 
 ## Tested on
 
@@ -246,10 +290,22 @@ firmware or the low-speed USB link rather than the frame layout.
 ├── uninstall.sh
 ├── LICENSE
 ├── docs/               # detailed protocol notes
+│   ├── PROTOCOL.md
+│   ├── DESIGN_NOTES.md
+│   ├── DEVELOPMENT_LOG.md
+│   ├── TROUBLESHOOTING.md
+│   ├── banner.svg      # project banner
+│   └── architecture.svg
 └── tools/
     ├── probe.py        # send a test number
     └── usb_reset.py    # manual USB recovery
 ```
+
+## Contributing
+
+Issues and pull requests are welcome. If you have a Baidi cooler with a
+different controller or firmware, a HID capture and a short report in an issue
+are especially valuable.
 
 ## License
 
