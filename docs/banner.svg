@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="300" viewBox="0 0 1200 300" role="img" aria-label="Baidi 240 LCD on Linux — daemon banner">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b1220"/>
+      <stop offset="1" stop-color="#131c2e"/>
+    </linearGradient>
+    <radialGradient id="glowbg" cx="0.78" cy="0.5" r="0.55">
+      <stop offset="0" stop-color="#38bdf8" stop-opacity="0.16"/>
+      <stop offset="1" stop-color="#38bdf8" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="glow" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="5" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <style>
+      .k{font-family:'Segoe UI',Helvetica,Arial,sans-serif}
+      .label{font-size:15px;font-weight:700;letter-spacing:3px;fill:#38bdf8}
+      .title{font-size:58px;font-weight:800;fill:#f1f5f9}
+      .sub{font-size:21px;fill:#94a3b8}
+      .pill{font-size:14px;font-weight:600;fill:#cbd5e1}
+      .seg{stroke:#38bdf8;stroke-width:8;stroke-linecap:round;stroke-linejoin:round;fill:none}
+      .deg{fill:#38bdf8;font-family:'Courier New',monospace;font-weight:700;font-size:34px}
+    </style>
+  </defs>
+
+  <rect width="1200" height="300" fill="url(#bg)"/>
+  <rect width="1200" height="300" fill="url(#glowbg)"/>
+
+  <text class="k label" x="60" y="72">LINUX DAEMON · USB HID</text>
+  <text class="k title" x="58" y="142">Baidi 240 LCD</text>
+  <text class="k sub" x="60" y="184">Live CPU temperature on your AIO cooler display</text>
+
+  <rect x="60" y="212" width="116" height="34" rx="17" fill="#16243a" stroke="#1e3a5f"/>
+  <text class="k pill" x="118" y="234" text-anchor="middle">Python 3.8+</text>
+  <rect x="186" y="212" width="94" height="34" rx="17" fill="#16243a" stroke="#1e3a5f"/>
+  <text class="k pill" x="233" y="234" text-anchor="middle">systemd</text>
+  <rect x="290" y="212" width="160" height="34" rx="17" fill="#16243a" stroke="#1e3a5f"/>
+  <text class="k pill" x="370" y="234" text-anchor="middle">No vendor software</text>
+
+  <rect x="820" y="55" width="320" height="190" rx="22" fill="#050a12" stroke="#1e293b" stroke-width="2"/>
+
+  <g filter="url(#glow)" class="seg">
+    <line x1="858" y1="104" x2="888" y2="104"/>
+    <line x1="896" y1="112" x2="896" y2="142"/>
+    <line x1="858" y1="150" x2="888" y2="150"/>
+    <line x1="850" y1="158" x2="850" y2="188"/>
+    <line x1="858" y1="196" x2="888" y2="196"/>
+
+    <line x1="933" y1="104" x2="963" y2="104"/>
+    <line x1="971" y1="112" x2="971" y2="142"/>
+    <line x1="971" y1="158" x2="971" y2="188"/>
+    <line x1="933" y1="196" x2="963" y2="196"/>
+    <line x1="925" y1="112" x2="925" y2="142"/>
+    <line x1="933" y1="150" x2="963" y2="150"/>
+  </g>
+  <text class="k deg" x="1000" y="180" text-anchor="start">°C</text>
+</svg>
